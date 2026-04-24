@@ -1,0 +1,26 @@
+anshul@LAPTOP-3FJK7LNU:~$ cat > index.html << 'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Page</title>
+</head>
+<body>
+    <h1>Welcome to My Web Server</h1>
+    <p>This is a test file.</p>
+</body>
+</html>
+EOF
+anshul@LAPTOP-3FJK7LNU:~$ ls -l index.html
+-rw-r--r-- 1 anshul anshul 160 Apr 24 05:02 index.html
+anshul@LAPTOP-3FJK7LNU:~$ chmod 777 index.html
+anshul@LAPTOP-3FJK7LNU:~$ ls -l index.html
+-rwxrwxrwx 1 anshul anshul 160 Apr 24 05:02 index.html
+anshul@LAPTOP-3FJK7LNU:~$ sudo chown www-data:www-data index.html
+anshul@LAPTOP-3FJK7LNU:~$ ls -l index.html
+-rwxrwxrwx 1 www-data www-data 160 Apr 24 05:02 index.html
+anshul@LAPTOP-3FJK7LNU:~$ chmod 755 index.html
+chmod: changing permissions of 'index.html': Operation not permitted
+anshul@LAPTOP-3FJK7LNU:~$ ls -l index.html
+-rwxrwxrwx 1 www-data www-data 160 Apr 24 05:02 index.html
+anshul@LAPTOP-3FJK7LNU:~$ ls -l index.html
+-rwxrwxrwx 1 www-data www-data 160 Apr 24 05:02 index.html

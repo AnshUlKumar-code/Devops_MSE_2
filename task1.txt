@@ -1,0 +1,161 @@
+anshul@LAPTOP-3FJK7LNU:~$ whoami
+anshul
+anshul@LAPTOP-3FJK7LNU:~$ who
+anshul   pts/1        2026-04-24 04:42
+anshul@LAPTOP-3FJK7LNU:~$ last
+reboot   system boot  6.6.87.2-microso Fri Apr 24 04:42   still running
+reboot   system boot  6.6.87.2-microso Fri Apr 17 08:24 - 22:42  (14:17)
+reboot   system boot  6.6.87.2-microso Wed Apr  1 16:11 - 16:12  (00:00)
+reboot   system boot  6.6.87.2-microso Wed Apr  1 16:04 - 16:04  (00:00)
+reboot   system boot  6.6.87.2-microso Wed Apr  1 16:03 - 16:04  (00:00)
+reboot   system boot  6.6.87.2-microso Wed Apr  1 15:56 - 15:57  (00:00)
+reboot   system boot  6.6.87.2-microso Mon Mar 30 08:23 - 15:57 (2+07:33)
+reboot   system boot  6.6.87.2-microso Fri Mar 27 08:46 - 15:57 (5+07:11)
+reboot   system boot  6.6.87.2-microso Sun Mar 22 15:57 - 15:57  (00:00)
+reboot   system boot  6.6.87.2-microso Sun Mar 22 15:49 - 15:50  (00:00)
+reboot   system boot  6.6.87.2-microso Thu Mar 19 10:34 - 10:35  (00:00)
+reboot   system boot  6.6.87.2-microso Thu Mar 19 10:34 - 10:34  (00:00)
+reboot   system boot  6.6.87.2-microso Mon Mar 16 08:30 - 09:39  (01:08)
+reboot   system boot  6.6.87.2-microso Mon Mar 16 08:25 - 08:30  (00:04)
+reboot   system boot  6.6.87.2-microso Thu Feb 26 10:56 - 11:16  (00:19)
+reboot   system boot  6.6.87.2-microso Mon Feb 23 08:17 - 23:16  (14:58)
+reboot   system boot  6.6.87.2-microso Fri Feb 20 08:37 - 09:45  (01:07)
+reboot   system boot  6.6.87.2-microso Fri Feb 20 08:36 - 08:37  (00:00)
+
+wtmp begins Fri Feb 20 08:36:47 2026
+anshul@LAPTOP-3FJK7LNU:~$ uname -a
+Linux LAPTOP-3FJK7LNU 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+anshul@LAPTOP-3FJK7LNU:~$ hostname
+LAPTOP-3FJK7LNU
+anshul@LAPTOP-3FJK7LNU:~$ uptime -p
+up 2 minutes
+anshul@LAPTOP-3FJK7LNU:~$ sudo groupadd developers
+[sudo] password for anshul:
+Sorry, try again.
+[sudo] password for anshul:
+Sorry, try again.
+[sudo] password for anshul:
+groupadd: group 'developers' already exists
+anshul@LAPTOP-3FJK7LNU:~$ sudo groupadd qa
+groupadd: group 'qa' already exists
+anshul@LAPTOP-3FJK7LNU:~$ getent group developers
+developers:x:1002:
+anshul@LAPTOP-3FJK7LNU:~$ getent group qa
+qa:x:1003:
+anshul@LAPTOP-3FJK7LNU:~$ getent group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,anshul
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:anshul
+fax:x:21:
+voice:x:22:
+cdrom:x:24:anshul
+floppy:x:25:anshul
+tape:x:26:
+sudo:x:27:anshul
+audio:x:29:anshul
+dip:x:30:anshul
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:anshul
+sasl:x:45:
+plugdev:x:46:anshul
+staff:x:50:
+games:x:60:
+users:x:100:anshul,dev1
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+systemd-timesync:x:996:
+input:x:995:
+sgx:x:994:
+kvm:x:993:
+render:x:992:
+messagebus:x:101:
+syslog:x:102:
+systemd-resolve:x:991:
+uuidd:x:103:
+_ssh:x:104:
+landscape:x:105:
+polkitd:x:990:
+admin:x:106:
+netdev:x:107:anshul
+anshul:x:1000:
+dev1:x:1001:
+developers:x:1002:
+qa:x:1003:
+docker:x:1004:anshul
+anshul@LAPTOP-3FJK7LNU:~$ sudo useradd -m -G developers aman
+useradd: user 'aman' already exists
+anshul@LAPTOP-3FJK7LNU:~$ id aman
+uid=1002(aman) gid=1002(developers) groups=1002(developers)
+anshul@LAPTOP-3FJK7LNU:~$ # Check if user exists, if not, create them
+if id "aman" &>/dev/null; then
+    echo "User aman already exists"
+else
+    sudo useradd -m -G developers aman
+    sudo passwd aman
+fi
+User aman already exists
+anshul@LAPTOP-3FJK7LNU:~$ if id "aman" &>/dev/null; then
+    echo "User aman exists. Deleting..."
+    sudo userdel -r aman  # This deletes home directory too!
+fi
+User aman exists. Deleting...
+userdel: aman mail spool (/var/mail/aman) not found
+anshul@LAPTOP-3FJK7LNU:~$ sudo useradd -m -G developers aman
+anshul@LAPTOP-3FJK7LNU:~$ sudo passwd aman
+New password:
+Retype new password:
+passwd: password updated successfully
+anshul@LAPTOP-3FJK7LNU:~$ sudo useradd -m -G developers ritu
+useradd: user 'ritu' already exists
+anshul@LAPTOP-3FJK7LNU:~$ sudo useradd -m -G developers ritu
+anshul@LAPTOP-3FJK7LNU:~$ sudo useradd -m -G developers ritu
+anshul@LAPTOP-3FJK7LNU:~$ sudo useradd -m -G qa karan
+useradd: user 'karan' already exists
+anshul@LAPTOP-3FJK7LNU:~$ id aman
+id ritu
+id karan
+uid=1005(aman) gid=1005(aman) groups=1005(aman),1002(developers)
+uid=1003(ritu) gid=1002(developers) groups=1002(developers)
+uid=1004(karan) gid=1003(qa) groups=1003(qa)
+anshul@LAPTOP-3FJK7LNU:~$ groups aman
+groups ritu
+groups karan
+aman : aman developers
+ritu : developers
+karan : qa
+anshul@LAPTOP-3FJK7LNU:~$ getent group developers
+getent group qa
+developers:x:1002:aman
+qa:x:1003:
+anshul@LAPTOP-3FJK7LNU:~$ who | grep ritu
+anshul@LAPTOP-3FJK7LNU:~$ who ritu
+anshul@LAPTOP-3FJK7LNU:~$ ps -u ritu
+    PID TTY          TIME CMD
+anshul@LAPTOP-3FJK7LNU:~$ sudo pkill -u ritu
+anshul@LAPTOP-3FJK7LNU:~$ sudo userdel -r ritu
+userdel: ritu mail spool (/var/mail/ritu) not found
+anshul@LAPTOP-3FJK7LNU:~$ id ritu
+id: ‘ritu’: no such user
+anshul@LAPTOP-3FJK7LNU:~$ ls /home/ritu
+ls: cannot access '/home/ritu': No such file or directory
